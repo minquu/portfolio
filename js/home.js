@@ -52,14 +52,14 @@ for (const g of ["work", "team"]) {
   const box = el("div", {}, el("p", { className: "tag" }, GROUPS[g].name)), row = el("div", { className: "row" });
   row.setAttribute("role", "group"); row.setAttribute("aria-label", `${GROUPS[g].name} 고르기`);
   CASES.filter(c => c.group === g && FLOWS[c.id]).forEach(c => {
-    const b = el("button", { type: "button" }, c.name);
-    b.addEventListener("click", () => { flowButtons.forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("flow").replaceChildren(flowView(c.id)); });
+    const b = el("button", { type: "button" }, c.name, el("small", {}, c.kind)); // 이름만으로는 알 수 없으니 종류를 함께 적는다
+    b.addEventListener("click", () => { flowButtons.forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("flow").replaceChildren(el("p", { className: "what" }, c.lead), flowView(c.id)); });
     flowButtons.push(b); row.append(b);
   });
   box.append(row); $("flowTabs").append(box);
 }
 flowButtons[0].click();
-$("skills").append(...SKILLS.map(([name, text, id]) => { const li = el("li", {}, el("h3", {}, name), el("p", {}, text), el("a", { href: link(id) }, byId(id).name)); li.dataset.in = ""; return li; }));
+$("skills").append(...SKILLS.map(([name, text, id]) => { const li = el("li", {}, el("h3", {}, name), el("p", {}, text), el("a", { href: link(id) }, `${byId(id).name}, ${byId(id).kind}`)); li.dataset.in = ""; return li; }));
 
 /* 4) 프로젝트: 화면을 겹쳐 두고 고른 것만 보인다 */
 for (const g of ["work", "team", "xr", "game"]) {
@@ -87,8 +87,8 @@ for (const g of ["work", "team", "game"]) $(`p-${g}`).append(...CASES.filter(c =
 
 /* 5) 영상: 큰 화면 하나를 두고, 아래에서 고르면 그 자리에서 재생한다. 맨 앞은 Vivarium이다 */
 CASES.filter(c => c.group === "xr").flatMap(c => c.videos.map((v, i) => [c, v, i ? c.blocks[0][3] : c.img])).forEach(([c, v, img], i) => {
-  const b = el("button", { type: "button" }, pic(img), el("span", {}, el("b", {}, c.name), v[0]));
-  const show = frame => { press($("reel"), b); $("screen").replaceChildren(...[frame, filmNote(), el("p", {}, `${c.head}. `, el("a", { href: link(c.id) }, "프로젝트 보기"))].filter(Boolean)); };
+  const b = el("button", { type: "button" }, pic(img), el("span", {}, el("b", {}, c.name), `${c.kind}, ${v[0].replace(`${c.name} `, "")}`));
+  const show = frame => { press($("reel"), b); $("screen").replaceChildren(...[frame, filmNote(), el("p", {}, el("b", {}, `${c.name}, ${c.kind}.`), ` ${c.head}. `, el("a", { href: link(c.id) }, "프로젝트 보기"))].filter(Boolean)); };
   b.addEventListener("click", () => show(canPlay ? player(v, "play") : film(v, pic(img))));
   $("reel").append(b);
   if (i) return;

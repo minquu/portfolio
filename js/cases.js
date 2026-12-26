@@ -9,10 +9,10 @@
  * did    : 맡은 일 [이름, 설명]       videos : [제목, 유튜브 ID, 대표 그림?]
  */
 const CASES = [
-  { id: "trans", note: "화면 출처: AIS 제품 소개", group: "work", name: "TRANS-Operator", kind: "해운 관리 ERP", period: "2025.12 ~ 2026.08", role: "신규 기능 개발, 유지보수", team: "AIS Maritime",
+  { id: "trans", note: "화면 출처: AIS 제품 소개", group: "work", name: "TRANS-Operator", kind: "해운업 ERP", period: "2025.12 ~ 2026.08", role: "신규 기능 개발, 유지보수", team: "AIS Maritime",
     stack: "Java, Swing, Oracle, MySQL", img: "trans-1",
     ask: "일본에서 만든 해운 ERP를 한국 고객의 업무에 맞추려면?", head: "한국 고객의 업무에 맞춰 해운 ERP를 다듬었습니다",
-    lead: "일본 AIS가 만든 운항 관리 시스템입니다. 한국 고객이 요청한 기능을 개발하고 유지보수했습니다.",
+    lead: "일본 AIS가 만든 해운업 ERP입니다. 배의 계약부터 운항, 정산, 회계 연계까지 처리하는 이 시스템에 한국 고객이 요청한 기능을 개발하고 유지보수했습니다.",
     blocks: [
       ["제품", "계약부터 회계까지, 하나의 흐름", "용선과 화물 계약, 운항, 정산, 회계 연계까지 운항사의 업무를 한 시스템에서 처리합니다. 배선표는 여러 배의 일정을 막대로 펼쳐 보여 줍니다.", "trans-1", "배선표 화면. 출처: AIS 제품 소개(trans-s.net)"],
       ["배움", "코드보다 업무를 먼저 배웠습니다", "2026년 1월부터 3월까지 일본 본사 연수에 참가했습니다. 해운 ERP의 구조와 업무 로직을 배우고, 마스터 화면의 등록, 조회, 수정, 삭제와 검색, 데이터 출력을 구현했습니다.", "trans-2", "항해 채산 화면. 출처: AIS 제품 소개(trans-s.net)"]],

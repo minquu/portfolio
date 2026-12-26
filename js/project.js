@@ -7,7 +7,7 @@ const WHOLE = new Set(["trans-1", "trans-2", "katte-storm", "katte-erd", "katte-
 /* 주소의 #id로 데이터를 찾아 본문을 만든다. 서버의 GET /projects/{id}와 같은 역할이다. */
 function render() {
   const i = Math.max(0, CASES.findIndex(c => c.id === location.hash.slice(1))), c = CASES[i], next = CASES[(i + 1) % CASES.length];
-  document.title = `${c.name} | 정민규`;
+  document.title = `${c.name}, ${c.kind} | 정민규`;
   const h = (tag, text) => { const n = el(tag, {}, text); n.dataset.words = ""; return n; };
   const inn = n => { n.dataset.in = ""; return n; };
   const fact = (k, v) => el("div", {}, el("dt", {}, k), el("dd", {}, v));
@@ -22,7 +22,7 @@ function render() {
       img && img !== c.img && inn(el("figure", {}, el("div", { className: WHOLE.has(img) ? "whole" : "" }, pic(img, cap)), el("figcaption", {}, cap))))),
     el("section", { className: "did" }, h("h2", "맡은 일"), el("ul", {}, ...c.did.map(([k, v]) => inn(el("li", {}, el("h3", {}, k), el("p", {}, v)))))),
     c.links.length ? el("div", { className: "more" }, ...c.links.map(l => out(l, "btn line"))) : "",
-    el("a", { className: "next", href: `#${next.id}` }, `다음 프로젝트, ${next.name}`, el("h2", {}, next.ask)));
+    el("a", { className: "next", href: `#${next.id}` }, `다음 프로젝트, ${next.name}, ${next.kind}`, el("h2", {}, next.ask)));
   animate(main); scrollTo(0, 0);
 }
 addEventListener("hashchange", render); render();
