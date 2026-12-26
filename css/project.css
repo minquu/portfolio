@@ -1,0 +1,18 @@
+/* project.css : 프로젝트 상세 */
+.lead h1 { max-width: 14em; margin-top: 10px; text-wrap: balance; } .lead > p:first-child { font-size: 20px; }
+.name { font-weight: 700; color: var(--ink); }
+/* 큰 그림: 스크롤하면 양옆 여백이 줄며 커진다 */
+.big { margin: 0 calc(var(--x) * (1 - var(--g, 0))); border-radius: calc(var(--r) * (1 - var(--g, 0) * .6)); overflow: hidden; background: var(--soft); } .big img { width: 100%; max-height: 88vh; object-fit: cover; object-position: top; }
+.cap { padding: 12px var(--x) 0; font-size: 14px; }
+.facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 20px 32px; padding: 52px var(--x) 0; } .facts dd { margin: 2px 0 0; color: var(--ink); font-weight: 600; max-width: 17em; }
+.block { padding: 150px var(--x) 0; } .block h2 { margin-top: 6px; max-width: 17em; text-wrap: balance; } .block > div { display: grid; grid-template-columns: 7fr 5fr; gap: 16px 40px; align-items: end; } .block > div > p { font-size: 18px; } .block small { font-weight: 600; font-size: 17px; color: var(--sub); }
+.block figure { margin: 44px 0 0; } .block img { width: 100%; border-radius: var(--r); background: var(--soft); max-height: 82vh; object-fit: cover; object-position: top; } .block .whole img { object-fit: contain; width: auto; margin: 0 auto; padding: 0; } .block .whole { padding: clamp(16px, 4vw, 56px); background: var(--soft); border-radius: var(--r); } .block .whole img { border-radius: 14px; } figcaption { margin-top: 12px; font-size: 14px; }
+.did { padding: 150px var(--x) 0; } .did li { display: grid; grid-template-columns: 5fr 7fr; gap: 4px 40px; padding: 20px 0; } .did ul { margin-top: 28px; }
+.films { padding: 150px var(--x) 0; display: grid; gap: 32px; }
+.more { display: flex; flex-wrap: wrap; gap: 10px; padding: 72px var(--x) 0; }
+.inflow { margin-top: 110px; } .inflow + .block { padding-top: 120px; }
+.next { display: block; margin: 150px var(--x) 0; padding: clamp(28px, 5vw, 72px); border-radius: var(--r); background: var(--soft); text-decoration: none; } .next h2 { margin-top: 8px; } .next:hover { background: var(--deep); }
+.next + .foot { margin-top: 72px; }
+@media (max-width: 860px) { .cap { padding: 12px var(--x) 0; font-size: 14px; }
+.facts { grid-template-columns: minmax(0, 1fr); padding-top: 32px; } .block, .did, .films { padding-top: 88px; } .block > div, .did li { grid-template-columns: minmax(0, 1fr); } .block figure { margin-top: 24px; } .inflow { margin-top: 110px; } .inflow + .block { padding-top: 120px; }
+.next { margin-top: 88px; } }

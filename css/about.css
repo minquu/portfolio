@@ -1,0 +1,6 @@
+/* about.css : 이력 */
+.lead { display: grid; grid-template-columns: 6fr 5fr; gap: 40px; align-items: end; padding-bottom: 0; padding-top: 0; } .lead > div:first-child { padding: 20vh 0 72px; }
+#desk { height: 100%; min-height: 380px; margin-right: calc(-1 * var(--x)); padding: 90px 32px 0; display: flex; align-items: flex-end; } #desk svg { height: auto; overflow: hidden; }
+.why { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; padding-block: 96px; } .why p { font-size: 19px; } .why p + p { margin-top: 16px; }
+.pair { padding-top: 80px; } .pair h2 { font-size: clamp(28px, 3vw, 42px); } .cv li { display: grid; grid-template-columns: 11em 1fr; gap: 4px 20px; padding: 14px 0; } .cv li:first-child { padding-top: 8px; } .cv b { font-size: 20px; } .cv span { font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .lead { grid-template-columns: minmax(0, 1fr); gap: 0; } .lead > div:first-child { padding: 112px 0 28px; } #desk { min-height: 0; margin-left: calc(-1 * var(--x)); padding: 32px 24px 0; } .why { grid-template-columns: minmax(0, 1fr); } .pair { padding-top: 48px; } .cv li { grid-template-columns: minmax(0, 1fr); } }
