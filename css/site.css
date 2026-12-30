@@ -16,7 +16,9 @@ img { display: block; max-width: 100%; } ul, ol { list-style: none; padding: 0; 
 button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .top { position: sticky; top: 0; z-index: 9; display: flex; gap: 8px; align-items: center; height: 64px; padding: 0 var(--x); font-weight: 600; color: var(--ink); transition: background .3s; } .top.solid { background: var(--bg); }
-.top a { padding: 10px 12px; text-decoration: none; } .top a:hover, .top [aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 7px; } .top a:first-child { margin: 0 auto 0 -12px; font-weight: 700; }
+.top a { padding: 10px 12px; text-decoration: none; } .top a:hover, .top [aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 7px; } .top > a:first-child { margin: 0 auto 0 -12px; font-weight: 700; }
+/* 언어 버튼: 지금 언어는 채워서 보여 준다. 좁은 화면에서는 바꿀 언어만 남긴다. */
+.lang { display: flex; margin-left: 10px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--ink); overflow: hidden; } .top .lang a { margin: 0; padding: 5px 13px; font-size: 15px; font-weight: 700; } .top .lang a:hover { text-decoration: none; background: var(--card); } .top .lang [aria-current] { background: var(--ink); color: var(--bg); text-decoration: none; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 10; padding: 12px 18px; background: var(--ink); color: var(--bg); } .skip:focus { top: 12px; }
 .btn { display: inline-block; padding: 13px 22px; border-radius: 8px; background: var(--accent); color: var(--onaccent); font-weight: 700; text-decoration: none; } .btn:hover { filter: brightness(.93); }
 .btn.line { background: none; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); } .btn.line:hover { background: var(--ink); color: var(--bg); filter: none; }
@@ -53,7 +55,8 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
 @media (max-width: 1080px) and (min-width: 861px) { .flow { gap: 24px; } .flow li + li::before { width: 24px; } .flow button { padding: 14px; } .flow button b { font-size: 18px; } }
 @media (max-width: 860px) {
-  .top { height: 56px; gap: 0; } .top a { padding: 10px 8px; } .top a:first-child { margin-left: -8px; }
+  .top { height: 56px; gap: 0; font-size: clamp(13px, 3.8vw, 16px); } .top a { padding: 10px clamp(3px, 1.5vw, 8px); white-space: nowrap; } .top > a:first-child { margin-left: 0; padding-left: 0; }
+  .lang { margin-left: 5px; } .top .lang a { padding: 4px 8px; font-size: inherit; } .top .lang [aria-current] { display: none; }
   .pair, .rows li { grid-template-columns: minmax(0, 1fr); } .sec { padding-top: 104px; } .deep { padding: 84px var(--x); margin-top: 104px; } .lead { margin-top: -56px; padding: 112px var(--x) 40px; } .foot { margin-top: 104px; padding-bottom: 96px; }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 28px; } .flow li + li::before { right: auto; left: 28px; top: -22px; width: 3px; height: 22px; } .flow button { height: auto; flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px; } .flow button b { font-size: 18px; } .flow button span { text-align: right; } .told { font-size: 18px; min-height: 6.8em; margin-top: 24px; } .sub { font-size: 17px; }
   .film span { left: 14px; bottom: 14px; padding: 10px 14px; font-size: 15px; }

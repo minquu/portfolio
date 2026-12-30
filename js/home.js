@@ -6,13 +6,7 @@ const read = document.getElementById("read"), line = read.querySelector("p");
 words(line);
 const ws = [...line.querySelectorAll(".w")]; ws.forEach(w => { w.className = "off"; w.replaceChildren(w.textContent); });
 
-/* 2) 지나온 길 */
-const ROAD = [
-  ["2018", "design", "화면으로 이야기를 전하는 법을 배웠습니다", "홍익대학교에서 영상디자인을 전공했습니다. 사람이 무엇을 먼저 보고 어떻게 이해하는지 생각하는 습관이 여기서 시작됐습니다."],
-  ["2021", "vr", "보는 화면을 넘어, 들어가는 세상을 만들었습니다", "DoubleMe에서 VR과 MR 콘텐츠를 개발했습니다. 스타워즈 전시와 서울월드컵경기장 투어처럼 사람들이 직접 걷는 공간을 만들었습니다."],
-  ["2025", "data", "세상을 움직이는 데이터가 궁금해졌습니다", "데이터를 보기 좋게 그리는 일이 좋아 백엔드로 왔습니다. 백엔드 과정에서 팀을 이끌며 서비스를 설계했고, 회사에서 해운, 제조, 공공 서비스의 시스템을 개선했습니다."],
-  ["지금", "write", "AI와 함께, 더 넓게 보이게 만듭니다", "디자인, 3D, 데이터를 모두 다뤄 본 호기심이 무기입니다. 배운 것을 글로 정리하고, AI와 함께 더 넓은 방법을 찾습니다."]
-];
+/* 2) 지나온 길. 글은 text.js의 ROAD에 있다 */
 const $ = id => document.getElementById(id);
 const jump = (box, i, n) => scrollTo({ top: box.offsetTop + (box.offsetHeight - innerHeight) * (i + .5) / n, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 ROAD.forEach(([y, scene, h, p], i) => {
@@ -50,7 +44,7 @@ const press = (box, on) => [...box.children].forEach(b => b.setAttribute("aria-p
 const flowButtons = [];
 for (const g of ["work", "team"]) {
   const box = el("div", {}, el("p", { className: "tag" }, GROUPS[g].name)), row = el("div", { className: "row" });
-  row.setAttribute("role", "group"); row.setAttribute("aria-label", `${GROUPS[g].name} 고르기`);
+  row.setAttribute("role", "group"); row.setAttribute("aria-label", T.choose(GROUPS[g].name));
   CASES.filter(c => c.group === g && FLOWS[c.id]).forEach(c => {
     const b = el("button", { type: "button" }, c.name, el("small", {}, c.kind)); // 이름만으로는 알 수 없으니 종류를 함께 적는다
     b.addEventListener("click", () => { flowButtons.forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("flow").replaceChildren(el("p", { className: "what" }, c.lead), flowView(c.id)); });
@@ -59,7 +53,7 @@ for (const g of ["work", "team"]) {
   box.append(row); $("flowTabs").append(box);
 }
 flowButtons[0].click();
-$("skills").append(...SKILLS.map(([name, text, id]) => { const li = el("li", {}, el("h3", {}, name), el("p", {}, text), el("a", { href: link(id) }, `${byId(id).name}, ${byId(id).kind}`)); li.dataset.in = ""; return li; }));
+$("skills").append(...SKILLS.map(([name, text, id]) => { const li = el("li", {}, el("h3", {}, name), el("p", {}, text), el("a", { href: link(id) }, titled(byId(id)))); li.dataset.in = ""; return li; }));
 
 /* 4) 프로젝트: 화면을 겹쳐 두고 고른 것만 보인다 */
 for (const g of ["work", "team", "xr", "game"]) {
@@ -69,7 +63,7 @@ for (const g of ["work", "team", "xr", "game"]) {
 const FILL = new Set(["postit-wide", "kotodama-1", "kotodama-2"]); // 사진처럼 칸을 가득 채울 그림
 function panel(c) {
   const shots = SHOTS[c.id], view = el("div", { className: "view" }, ...shots.map(([name, img, id], i) => { const p = id ? el("div", {}, film([name, id], pic(img))) : pic(img, `${c.name} ${name}`); p.className = `${FILL.has(img) ? "fill" : ""} ${i ? "" : "on"}`; return p; }));
-  const picks = el("div", { className: "picks" }); picks.setAttribute("role", "group"); picks.setAttribute("aria-label", `${c.name} 화면 고르기`);
+  const picks = el("div", { className: "picks" }); picks.setAttribute("role", "group"); picks.setAttribute("aria-label", T.chooseShot(c.name));
   shots.forEach(([name], i) => {
     const b = el("button", { type: "button", ariaPressed: String(!i) }, name);
     b.addEventListener("click", () => { press(picks, b); 
@@ -79,16 +73,16 @@ function panel(c) {
       });
     }); picks.append(b);
   });
-  const box = el("article", { className: "panel" }, view, el("div", {}, el("p", { className: "name" }, `${c.name}, ${c.kind}`), el("h3", {}, c.group === "team" ? c.ask : c.head), el("p", {}, c.lead), el("p", { className: "stack" }, c.stack), c.note && el("small", {}, c.note),
-    shots.length > 1 ? picks : el("div", { className: "picks" }), el("a", { className: "btn line", href: link(c.id) }, "자세히 보기")));
+  const box = el("article", { className: "panel" }, view, el("div", {}, el("p", { className: "name" }, titled(c)), el("h3", {}, c.group === "team" ? c.ask : c.head), el("p", {}, c.lead), el("p", { className: "stack" }, c.stack), c.note && el("small", {}, c.note),
+    shots.length > 1 ? picks : el("div", { className: "picks" }), el("a", { className: "btn line", href: link(c.id) }, T.more)));
   box.dataset.in = ""; return box;
 }
 for (const g of ["work", "team", "game"]) $(`p-${g}`).append(...CASES.filter(c => c.group === g).map(panel));
 
 /* 5) 영상: 큰 화면 하나를 두고, 아래에서 고르면 그 자리에서 재생한다. 맨 앞은 Vivarium이다 */
 CASES.filter(c => c.group === "xr").flatMap(c => c.videos.map((v, i) => [c, v, i ? c.blocks[0][3] : c.img])).forEach(([c, v, img], i) => {
-  const b = el("button", { type: "button" }, pic(img), el("span", {}, el("b", {}, c.name), `${c.kind}, ${v[0].replace(`${c.name} `, "")}`));
-  const show = frame => { press($("reel"), b); $("screen").replaceChildren(...[frame, filmNote(), el("p", {}, el("b", {}, `${c.name}, ${c.kind}.`), ` ${c.head}. `, el("a", { href: link(c.id) }, "프로젝트 보기"))].filter(Boolean)); };
+  const b = el("button", { type: "button" }, pic(img), el("span", {}, el("b", {}, c.name), `${c.kind}${T.comma}${v[0].replace(`${c.name} `, "")}`));
+  const show = frame => { press($("reel"), b); $("screen").replaceChildren(...[frame, filmNote(), el("p", {}, el("b", {}, titled(c) + T.dot), c.head + T.dot, el("a", { href: link(c.id) }, T.project))].filter(Boolean)); };
   b.addEventListener("click", () => show(canPlay ? player(v, "play") : film(v, pic(img))));
   $("reel").append(b);
   if (i) return;
@@ -107,7 +101,7 @@ dots.append(...[...POSTS].map(k => { const d = el("i"); d.dataset.k = k; return 
 let picked = "";
 const pick = k => { dots.classList.toggle("pick", k !== ""); dots.childNodes.forEach(d => d.classList.toggle("hit", d.dataset.k === k)); };
 [1, 2, 3, 4, 5, 0].forEach(k => {
-  const id = String(k), b = el("button", { type: "button", ariaPressed: "false" }, `${TOPICS[k]} ${[...POSTS].filter(x => x === id).length}`);
+  const id = String(k), b = el("button", { type: "button", ariaPressed: "false" }, `${T.topics[k]} ${[...POSTS].filter(x => x === id).length}`);
   b.addEventListener("pointerenter", e => e.pointerType === "mouse" && pick(id)); b.addEventListener("pointerleave", () => pick(picked));
   b.addEventListener("click", () => { picked = picked === id ? "" : id; pick(picked); [...tags.children].forEach(t => t.ariaPressed = String(t === b && picked !== "")); });
   tags.append(b);

@@ -1,0 +1,10 @@
+/*
+ * ja.css : 일본어 페이지에만 더하는 스타일
+ */
+@font-face { font-family: "Pretendard JP"; src: url("../font/PretendardJP.woff2") format("woff2"); font-weight: 45 930; font-display: swap; }
+/* 일본어는 띄어쓰기가 없어 글자 사이 어디서나 줄이 바뀐다. auto-phrase는 문절(文節) 사이에서 바꾸고, strict는 줄 앞에 올 수 없는 글자를 지킨다. */
+body { font-family: "Pretendard JP", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; letter-spacing: 0; line-height: 1.8; word-break: normal; word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
+/* 제목은 번역할 때 넣어 둔 폭 없는 공백과 문장 부호 뒤에서만 줄을 바꾼다. */
+h1, h2, h3, .read p { word-break: keep-all; letter-spacing: -.01em; line-height: 1.4; overflow-wrap: anywhere; } .w { max-width: 100%; }
+.horen b { font-family: inherit; }
+@media (max-width: 860px) { .hero h1 + p { font-size: clamp(14px, 4.4vw, 24px); } .lead h1 { font-size: clamp(25px, 7.4vw, 60px); } h2 { font-size: clamp(25px, 7vw, 46px); } }
