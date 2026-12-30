@@ -76,7 +76,7 @@ const CASES = [
     lead: "동식물을 놓고 기후를 조절하며 생태계의 균형을 지키는 VR 시뮬레이션 게임입니다.",
     blocks: [["경험", "손을 뻗으면 세계가 반응합니다", "물건을 잡고 놓는 상호작용과 공간 배치를 만들었습니다. 생물의 성장 조건과 시간의 흐름을 로직으로 옮겨, 플레이어의 행동에 따라 환경이 바뀝니다.", "vivarium", "유리 테라리움에 물을 뿌리는 화면"]],
     did: [["VR 상호작용", "입력, 잡기, 공간 배치 시스템을 설계하고 구현했습니다."], ["생태계 시뮬레이션", "성장 조건과 상호작용, 속도 조절 로직을 개발했습니다."], ["3D UI", "VR 안에서 쓰는 메뉴와 아이템 선택 화면을 만들었습니다."]],
-    videos: [["Vivarium 예고편", "ENrfGgAXAy0"]], links: [["공식 사이트", "https://www.vivariumxr.com/"], ["소개 기사", "https://www.ziksir.com/news/articleView.html?idxno=52509"]] },
+    videos: [["Vivarium 예고편", "pleEbCgZ07I"]], links: [["공식 사이트", "https://www.vivariumxr.com/"], ["소개 기사", "https://www.ziksir.com/news/articleView.html?idxno=52509"]] },
 
   { id: "twinworld", group: "xr", name: "TwinWorld for Meta", kind: "MR 메타버스", period: "2022.04 ~ 2023.04", role: "Unity 클라이언트 개발", team: "DoubleMe",
     stack: "C#, Unity, Oculus", img: "yt-twin",
